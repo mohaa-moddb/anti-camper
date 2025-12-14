@@ -1,30 +1,29 @@
 # mohaa Anti Camper Mod
 
-To use:
-just put it inside your main folder and it should wokr with all maps (maybe not some maps with edited movement)
+Welcome to anti camper version 6!
 
-Developed by Elgan Sayer
-e-mail : Elgansayer@hotmail.com
-why?..because virus said it would be cool
+to install it copy both camper.txt and zzz_anti_camperv6.pk3 into your main dir.
 
-this is free to use and pass arround.
+the camper.txt wich goes directly in main controls all the settings off the mod. once this is tweaked to how you iwsh it (see camper.txt for help) and mohaa it loaded these settings will be used on all maps what are included.
 
-What it does?:
-After waiting 30 seconds if you are still near where you were standing before or crouching you will have a bom attached to your arm then a timer will count down to 0 from 10 and bang!
+## new stuff!
 
-## Console cmds
+1. map array! ht mod does not run on maps not in this array. Simple add and remove map names.
+2. Camper mod changin in console stay and do not reset each map.
+3. many new types not just bomb explode and camper dies type.
+    - bomb = blows up
+    - fire - set on fire
+    - light - turn into a light
+    - bleed - start bleeding.
+    - giant - make a biigger size.
+    - takeall - takes all the campers weapons away
+4. fire and bleed can be set to not go off until they die.
+5. rifle and sniper cna be immune
+6. message to campers can be tunred on and off and changed
+7. a help cmd
+8. cool say sound
+9. each type has its own settings
 
-    cvar "camper_silent" 
-1 - on / 0 off. makes the ticking not heard
-
-    cvar "camper_box" 
-set the size of the box that detects the player: camper_box "( -10 -10 -10 ) ( 10 10 10 )"
-
-    cvar "camper_time" 
-Set the time it waits before spawning a bomb.: Camper_time 30 -default
-
-    cvar "camper_ticktime" 
-Set how long it ticks down for before it explodes:  Camper_ticktime 10 -default
-
-    cvar "camper_inform" 
-1-on, 0 -off.
+new camper types 
+www.mods-r-us.net
+elgan.sayer@gmail.com

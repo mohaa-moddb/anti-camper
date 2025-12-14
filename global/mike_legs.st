@@ -22,7 +22,6 @@ state STAND
 		modheight "stand"
 		movementstealth "1.0"
 		moveposflags "standing"
-		//iprint "stand"
 		exec global/anti_camper.scr
 	}
 	legs
@@ -522,8 +521,7 @@ state CROUCH_IDLE
 		modheight "duck"
 		movementstealth "1.25"
 		moveposflags "crouching"
-	//iprint "crouch"
-	exec global/anti_camper.scr
+		exec global/anti_camper.scr
 	}
 	legs
 	{
