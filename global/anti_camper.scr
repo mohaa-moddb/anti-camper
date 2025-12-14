@@ -1,0 +1,139 @@
+/*
+
+mohaa Anti Camper Mod
+To use:
+just put it inside your main folder and it should wokr with all maps (maybe not some maps with edited movement)
+
+
+Developed by Elgan Sayer
+e-mail : Elgansayer@hotmail.com
+why?..because virus said it would be cool
+-------------------
+this is free to use and pass arround.
+----
+What it does?:
+After waiting 30 seconds if you are still near where you were standing before or crouching you will have a bom attached to your arm then a timer will count down to 0 from 10 and bang!
+*/
+
+
+
+
+
+
+
+main:
+
+	if(level.setup!=1)
+	{
+		setcvar "camper_silent" "0"
+		setcvar "camper_box" "( -10 -10 -10 ) ( 10 10 10 )"
+		setcvar "camper_time" "30"
+		setcvar "camper_ticktime" "10"
+		setcvar "camper_inform" "0"
+		level.setup=1
+	}
+
+
+	local.player=self
+
+	if(local.player.trigger!=1)
+	{
+		local.player.trigger=1
+	
+		local.master = spawn ScriptMaster
+		local.master aliascache bombtick1 sound/items/Item_Timer_01.wav soundparms 0.7 0.0 1.0 0.0 10000 10000 local loaded maps "m1l2a m2 m3 m4l3 m5 m6l1 m6l3d dm moh obj train"
+	
+
+	}
+	else
+	{
+		end
+	}
+
+	local.still = spawn trigger_multiple 
+	local.still.origin = self.origin
+
+	local.box_size = getcvar "camper_box" 
+
+	local.still setsize local.box_size
+
+	local.pladsen = getcvar "camper_time" 
+	local.pladsen = int local.pladsen
+
+	for(local.timer=0;local.timer<local.pladsen;local.timer++)
+	{
+		if!(self istouching local.still)
+		{	
+			
+			local.player.trigger=0
+			local.still delete
+			end
+		}
+
+	wait 1
+	}
+
+	local.player.trigger=0
+	local.still delete
+
+	local.mine = spawn script_model 
+	local.mine model "items/explosive.tik"
+	local.mine.origin = ( local.player gettagposition "Bip01 R Forearm")//local.player.origin//
+	local.mine notsolid
+
+	local.inform = getcvar "camper_inform"
+	local.inform = int local.inform
+	
+	if(local.inform==1)
+	{
+		self iprint "You Were Camping"
+	}
+
+	local.mine attach local.player "Bip01 R Forearm" 
+
+	local.cute = getcvar "camper_ticktime"
+	local.cute  = int local.cute 
+
+	local.player stopwatch local.cute 
+
+	local.linn = getcvar "camper_silent" 
+	local.linn  = int local.linn 
+	
+	if(local.linn==0)
+	{
+		self loopsound bombtick1
+	}
+
+	local.timer=0
+	while(isalive self)
+	{
+		wait 1
+	local.timer++
+			if(local.timer==local.cute)
+		{
+			self stoploopsound bombtick1
+			local.Exp1 = spawn "fx/scriptbazookaexplosion.tik"
+			local.Exp2 = spawn "animate/fx_mortar_dirt.tik"
+			local.mine remove
+			local.Exp1.origin = local.mine.origin
+			local.Exp1 anim start
+			local.Exp2.origin = local.mine.origin
+			local.Exp2 anim start
+			wait 1
+			local.Exp1 remove
+			local.Exp2 remove
+			local.player.trigger=0
+		}
+
+		if(local.player.dmteam=="spectator")
+		{
+			self stoploopsound bombtick1
+			local.mine remove
+			local.player.trigger=0
+		}	
+	}
+
+	self stoploopsound bombtick1
+	local.mine remove
+	local.player.trigger=0
+end
